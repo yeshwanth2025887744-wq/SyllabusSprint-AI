@@ -1,0 +1,6 @@
+{
+  "name": "SyllabusSprint AI",
+  "description": "Turn dense university and engineering syllabi into prioritized micro-modules, smart daily schedules, 60-second cram sheets, and active-recall quizzes.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

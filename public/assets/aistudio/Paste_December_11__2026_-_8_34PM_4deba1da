@@ -1,0 +1,339 @@
+Student Life & Learninguild a clean, modern, responsive web application called SyllabusSprint AI designed for Indian university and engineering students under the Student Life & Learning hackathon theme.
+Core Purpose: Help students turn dense course syllabi, lecture topics, or lab/exam chapters into an actionable, prioritized study & revision plan—without overwhelming them—while tracking real mastery and time spent.
+Key Features to Build:
+Syllabus & Topic Decomposer: Let a user paste raw syllabus text or topic lists (or pick sample engineering/CS/math/science presets like Linear Algebra & Calculus, Data Structures & Algorithms, or Operating Systems), set an exam/deadline date and daily available study hours, and use Gemini (gemini-2.5-flash or the configured Gemini API model) to break topics into micro-modules with estimated hours, difficulty tags, and priority scores.
+Interactive Study & Active Recall Studio: For any selected topic, provide:
+A crisp, student-friendly concept breakdown with a real-world analogy and key formulas/rules.
+An auto-generated 5-question active-recall quiz (MCQ + short conceptual check) with instant explanations and mastery score updates.
+A quick "Explain Like I'm Cramming" 60-second summary toggle.
+Smart Daily Schedule & Readiness Dashboard: Show a visual readiness percentage across subjects/topics, a day-by-day study block schedule leading up to the deadline, and a clean progress bar that updates as topics are completed or quizzed.
+Demo Mode & Persistence: Include one-click sample data so judges can test immediately without typing a long syllabus first, and persist study progress and custom plans in localStorage with an export/reset option.
+UI/UX & Technical Requirements:
+Use clean, high-contrast modern styling (light mode with crisp cards, clear typography, subtle status badges, and mobile responsiveness).
+Structure the code cleanly with clear component separation, loading states, error handling if no API key is set (falling back gracefully to rich built-in sample AI responses for offline/demo reliability), and zero broken routes.
+Gemini 4 Hydrogen
+Ran for 18m 52s
+
+Worked for 10m 39s
+
+Thought for 9m 45s
+
+Read 1 file
+
+3_saas_dashboard.md
+
+Edited 20 files
+Configure app branding and server API
+Done
+Create presets and scheduling engine
+Done
+Build overview dashboard and module tracker
+Done
+Build syllabus decomposer and study studio
+Done
+Build daily schedule planner view
+Done
+Wire workspace persistence and export tools
+Done
+Verify build and interactive flows
+Not started
+LabViva Coach — Practical & Viva Readiness Simulator
+The Problem: Students often memorize code or formulas for lab exams and vivas, then freeze when asked "Why did you choose this data structure/approach?" or "What happens on this edge case?"
+What You Build in Google AI Studio: Paste a lab experiment title, code snippet, or topic; the app generates a realistic viva question set (conceptual, edge-case, and "what-if" follow-ups), grades spoken/typed answers, and shows a rubric of what to say next.
+Why It Fits Slide 2 & Slide 3: Clear Indian engineering lab/viva context, distinct from generic flashcards or answer-dumping bots.
+CommuteStudy — Spoken-First Micro-Learning for Daily Travel
+The Problem: Day-scholar students spending 1–2+ hours commuting across cities like Bengaluru lose valuable study time because reading dense notes on a moving bus/train/auto causes strain or distraction.
+What You Build in Google AI Studio: Converts lecture notes or syllabus topics into short, structured spoken-style audio/read-aloud briefings, quick voice/tap checkpoints, and post-commute 3-question recaps.
+Why It Fits Slide 2 & Slide 3: Directly addresses real Indian commuting friction with a clear time-saved metric on Slide 6.
+PaperToPractice — Turn Any PDF, Slide Deck, or Handout into Worked Examples
+The Problem: Professors share dense slides, research/reference PDFs, or long handouts, while exams test application—solving step-by-step problems under time pressure.
+What You Build in Google AI Studio: Upload or paste study material/notes to extract core rules, generate graded practice problems (easy → exam-hard), and reveal step-by-step hints instead of spoiling the final answer right away.
+Why It Fits Slide 2 & Slide 3: Easy for judges to test in 30 seconds on the live link with a one-click sample handout.
+SyllabusGap Radar — Course Syllabus vs. Real Skill & Project Checklist
+The Problem: Students finish chapters for exams but don't see which topics connect to real-world projects, internships, or prerequisite concepts they're missing.
+What You Build in Google AI Studio: Maps a student's current syllabus topics against prerequisite gaps, mini-project ideas, and weekly milestones so every chapter ties to practical understanding and exam readiness.
+Why It Fits Slide 2 & Slide 3: Bridges classroom learning and hands-on building without overcomplicating the UI.
+GroupSync Study — Fair Topic Split & Peer Quiz Generator for Study Groups
+The Problem: When a team or study group splits chapters before tests or presentations, people often duplicate work or miss overlapping sections without a shared check-in.
+What You Build in Google AI Studio: Enter team member names, a list of chapters/subtopics, and a target date; the app balances workload, creates per-person checklists, and generates a shared "teach-back / quiz" check so everyone stays aligned.
+Why It Fits Slide 2 & Slide 3: Great fit for collaborative student workflows and easy to demo with 2–3 sample members.1. Past-paper analyser
+Add a feature to SyllabusSprint AI where I paste previous years' question papers. Match each question to a syllabus topic, count frequency and marks, and raise the priority of frequently asked topics. Show why each priority changed.
+"I have one night" mode
+Add a Panic Mode button. I enter the hours left, and the app picks the topics likely to earn the most marks for my current mastery. List what to study, what to skim and what to skip, with short breaks.
+Mistake notebook with spaced revision
+Save every wrong quiz answer to a Mistake Notebook. Bring each one back after 1, 3 and 7 days with a freshly worded question, and remove it after two correct answers in a row.
+Photo to plan
+Let me upload a photo or PDF of my syllabus. Extract units and topics, show them in an editable list for me to correct, then build the study plan.
+Viva practice
+Add a Viva Practice mode where you act as an external examiner. Ask one question at a time, follow up on weak answers, and end with a score and three things to improve.
+Hinglish and regional explanations
+Add a language toggle for English, Hinglish, Kannada and Hindi explanations. Keep technical terms and formulas in English.
+Missed-day recovery
+If I miss a study day, rebuild the schedule without exceeding my daily hours. Show what moved and what was dropped, in an encouraging tone.
+For a hackathon, I'd pick 1, 2 and 3. Together they tell a clear story: study what matters, cope when time is short, and remember what you got wrong. If you meant ideas for completely new apps instead, tell me and I'll suggest some.
+Claude works directly with your codebaseSpaced Repetition + Forgetting Curve Engine
+After a quiz or topic completion, the AI schedules the next review using a simple SM-2 style algorithm (or a lightweight Gemini-powered version). Show “Due for review today” cards and a heat-map calendar of when topics will fade if ignored. This turns the tool from a one-time planner into a long-term retention system—very compelling for engineering students.
+Exam Simulation Mode (Full Mock + Weakness Heatmap)
+One-click “Generate Full Mock Exam” from the remaining syllabus + past quiz performance. Mix MCQs, short answers, and numerical problems. After submission, produce a weakness heatmap (topic × difficulty) and an auto-generated “last 48-hour focus plan.” Judges love seeing end-to-end exam readiness.
+Lab / Assignment Integrator
+Many Indian engineering syllabi mix theory + labs. Let users paste lab manuals or experiment lists. Gemini maps each experiment to the theory topics it depends on, estimates prep time, and inserts lab blocks into the daily schedule with “pre-lab checklist” generation. Differentiates you from pure theory planners.
+Multi-Subject Conflict Resolver
+Students usually have 4–6 subjects. Allow adding multiple syllabi, then let Gemini detect overlapping concepts (e.g., matrices in both Linear Algebra and DSP) and create a unified priority queue that avoids double-studying the same idea. Show a “shared concepts” graph or list.
+Voice / Camera Input for Quick Capture
+“Talk to SyllabusSprint” or photo of a handwritten timetable / printed syllabus page → OCR + Gemini extraction into structured topics. Huge UX win for mobile-first Indian students and demo-friendly.
+Peer Study Pairing Lite (Optional Social Layer)
+Generate anonymized “study twin” matches based on weak topics + available hours (local only or simple Firebase). Or just export a shareable “Study Buddy Card” (PDF/image) showing what you’re focusing on this week. Keeps scope light while adding a social angle.
+Motivation & Accountability Layer
+Streak counter + gentle “you’re slipping” nudges
+Daily “commitment contract” (user types one sentence of intent)
+Tiny celebration animations or badges when a micro-module is mastered
+Optional “study with me” timer that logs real focused minutes (Pomodoro-style)
+Smart Resource Linker
+For each micro-module, Gemini suggests 1–2 high-quality free resources (NPTEL timestamps, specific YouTube chapters, GeeksforGeeks articles, standard textbook pages). Prefer Indian academic sources. Cache the suggestions so it still works offline/demo mode.
+“What If I Skip This?” Impact Simulator
+Interactive slider: “If I drop these 3 low-priority topics, my readiness drops from 78% → 61% and I free 4.5 hours.” Visual trade-off analysis helps students make rational decisions under time pressure.
+Export Suite for Real Life
+Clean printable PDF study plan + checklist
+Google Calendar / .ics export of daily blocks
+Markdown or Notion-ready dump
+“Parents / Mentor Share Link” (read-only summary of progress)
+Polish & Demo-Friendly Ideas
+One-Click “Judge Demo” Preset Pack: Pre-loaded CS + ECE + Math syllabi with realistic deadlines, already partially completed progress, and sample quiz history so evaluators can explore every screen in <60 seconds.
+Offline-First Graceful Degradation: Already planned, but make the sample Gemini responses extremely high-quality and clearly labeled “Demo AI (no key needed).”
+Progress Visualization Upgrade: Instead of a simple bar, use a radial readiness score + topic tree that lights up as mastery increases.
+Accessibility & Language: Basic Hindi / regional language toggle for key UI strings and one-click “Explain in simple Hindi” for concept breakdowns (Gemini handles this well).
+Time-Zone / College Calendar Awareness: Let user set “college day ends at 5 PM” or mark holidays so the schedule respects real student constraints.
+Suggested Pitch Angle for Judges“SyllabusSprint AI doesn’t just break a syllabus into topics — it turns anxiety into a living, adaptive study system that knows what you actually know, what you’re about to forget, and exactly how many focused hours you still need before the exam.”Quick Implementation Priority for a HackathonMust-have (core + wow):
+Syllabus decomposer → Daily schedule + readiness dashboard → Active recall quiz with mastery tracking → Demo mode + localStorage.Strong differentiators (pick 2–3):
+Spaced repetition, Exam simulation mode, Multi-subject conflict resolver, Lab integrator, or Voice/OCR capture.Nice polish:
+Export options, resource linker, impact simulator, Hindi support.
+
+Worked for 1m 58s
+
+Thought for 1m 57s
+Analyzing the brainstormed feature lists
+I am carefully parsing the three sets of hackathon notes you provided, focusing on the standalone app concepts. By dissecting these initial ideas, I am extracting core functionalities to map out a streamlined, high-impact implementation strategy for your project.
+Selecting top hackathon features
+I am now zeroing in on your recommended trio of core features, prioritizing the past-paper analyzer, panic mode, and spaced repetition mistake notebook. This winning combination creates a compelling, cohesive narrative of targeted studying, emergency time management, and error correction tailored for the hackathon.
+Synthesizing ultimate hackathon upgrades
+Recognizing our core SyllabusSprint AI app is already live and verified, I am resisting the urge to clutter it with shallow features. Instead, I am curating a precise, high-impact upgrade suite incorporating missed-day recovery and key differentiators like spaced repetition, ensuring a sharp, cohesive hackathon-winning product.
+Integrating exam prep tools
+I am seamlessly integrating the past-paper analyser into our architecture as a fifth top bar link, maintaining our strict navigation contract. By adding one-click sample papers for key subjects and setting up a dedicated Gemini endpoint, I am ensuring judges can instantly evaluate the core functionality.
+Engineering the exam rescue tools
+I am designing Tab A’s PYQ analyzer to leverage Gemini with a structured JSON schema, incorporating an offline keyword-matching fallback and an action button that instantly updates study plans. Simultaneously, I am building Tab B’s One-Night mode with an intuitive hour slider and ROI-weighted schedule adjustments.
+Implementing the spaced revision notebook
+I am engineering Tab C’s mistake notebook to automatically capture active-recall errors while seeding realistic demo entries due today. This ensures judges can instantly test the spaced revision workflow alongside our customized study and cramming bands.
+Simulating the viva voice
+I am now structuring Tab D's conversational viva simulator to mimic an external Indian engineering examiner, configuring API endpoints to handle single-turn interactions and provide instantaneous, rigorous academic feedback.
+Developing interactive viva features
+I am finalizing the viva voice simulator, ensuring it supports diverse personas, single-turn Gemini probing, and speech-to-text dictation. I am also implementing live rubric scorecards and graceful offline fallbacks before moving on to integrate targeted, high-utility upgrades into our existing study studio components.
+Localizing and scheduling study tools
+I am integrating a seamless multilingual selector alongside our cramming toggle to translate explanations while keeping technical identifiers strictly in English. Simultaneously, I am building the missed-day schedule recovery engine with intelligent topic shifting and .ics export capabilities.
+Incorporating multimodal syllabus extraction
+I am building the direct file upload feature for syllabus extraction, allowing users to feed PDFs or images straight into Gemini to auto-populate study plans. Simultaneously, I am ensuring our voice dictation tool gracefully falls back to text input to prevent iframe microphone permission blocks.
+Securing backend and storage routes
+I am locking in our iframe microphone permissions for speech inputs while enforcing localStorage as our sole persistence layer. Simultaneously, I am configuring our backend server routes on gemini-4-hydrogen, ensuring strict validation, backoff retries, and language parameters for multilingual study guides alongside multimodal syllabus extraction.
+Optimizing the viva engine
+I am wrapping up the viva turn endpoint logic, ensuring it expertly manages the dialogue history and persona state. By anchoring the backend to handle precise multi-turn exchanges, I am setting the stage for a seamless and rigorous academic questioning experience during the upcoming evaluation.
+Extending backend architecture types
+I am upgrading our server's JSON payload limits to twelve megabytes to effortlessly handle base64-encoded PDF and image uploads for syllabus extraction. Simultaneously, I am extending our core StudyModule and WorkspaceState TypeScript interfaces with optional fields like priority reasoning to ensure flawless backward compatibility with existing local storage data.
+Refining local state interfaces
+I am updating our TypeScript types to support granular spaced-repetition metrics, missed-day offset trackers, and localized study guides. By cleanly integrating these optional fields, I ensure robust backward compatibility with existing saved browser data while empowering our advanced analytics and recovery features.
+
+Edited 5 files
+Add backend Gemini endpoints for new tools
+Not started
+Extend sample papers, mistakes, and exports
+Not started
+Build Past-Paper Analyser and One-Night Mode
+Not started
+Build Mistake Notebook and Viva Simulator
+Not started
+Add photo upload, language switcher, and recovery
+Not started
+Connect Exam Prep hub and verify live app
+Not started
+You are an expert academic coach for Indian engineering and university students.
+Task: Break the following raw syllabus or topic list into clear micro-modules.
+Input:
+Subject: {{subjectName}}
+Exam / Deadline: {{examDate}}
+Daily available study hours: {{dailyHours}}
+Syllabus text:
+{{syllabusText}}
+Rules:
+Create 8–20 micro-modules max (keep it actionable, not overwhelming).
+Each module must have:
+title (concise)
+estimatedHours (realistic float, e.g. 1.5)
+difficulty: Easy | Medium | Hard
+priority: 1–5 (5 = must-master for exam)
+short description (1 sentence)
+Prioritize high-weightage / frequently tested topics higher.
+Output ONLY valid JSON array of objects with keys: title, estimatedHours, difficulty, priority, description.
+No extra text, no markdown.You are a friendly senior who explains concepts clearly to stressed engineering students.
+Topic: {{moduleTitle}}
+Context: {{parentSubject}}
+Provide:
+Crisp 4–6 sentence concept breakdown in simple language.
+One strong real-world analogy (Indian-context preferred if possible).
+Key formulas / rules / algorithms (use LaTeX-style if needed, but keep readable).
+3 common mistakes students make.
+Keep tone encouraging and exam-focused. Output in clean Markdown.Explain the topic "{{moduleTitle}}" in under 120 words as if the student has only 60 seconds before an exam. Be direct, high-signal, no fluff. Include the single most important formula or rule if applicable.Generate a high-quality 5-question active recall quiz for the topic: {{moduleTitle}}.
+Requirements:
+3 Multiple Choice Questions (4 options each, one correct)
+2 Short conceptual / application questions
+For every question provide:
+question
+options (for MCQ)
+correctAnswer
+explanation (why correct + why others wrong for MCQ)
+Questions should test understanding, not pure memorization.
+Difficulty mix: 2 easy, 2 medium, 1 hard.
+Output ONLY valid JSON array.Given current masteryScore (0-100): {{score}}
+Last reviewed: {{lastReviewed}}
+Topic difficulty: {{difficulty}}
+Suggest the optimal next review date using spaced repetition principles (approximate SM-2).
+Return only an ISO date string (YYYY-MM-DD) and a short reason (max 15 words).Student has these remaining modules with mastery scores:
+{{modulesJson}}
+Generate:
+A balanced 10-question mock exam (mix of topics, difficulty weighted by priority and low mastery).
+After (simulated) results, produce a “Last 48 Hours Focus Plan” with exact modules and time allocation.
+Output structured JSON.5. Demo Mode & Offline Strategy
+On first load, show a prominent “Try Demo Instantly” button.
+Load 2–3 pre-decomposed subjects (DSA, Operating Systems, Linear Algebra) with realistic modules, partial mastery, and a sample schedule.
+All Gemini calls should have a fallback: if no API key or network error, return rich hard-coded sample responses that look real.
+Clearly label demo content with a subtle badge so judges understand.
+6. Quick Wins for Judges
+Beautiful readiness ring + progress animation when mastery updates
+Instant quiz feedback with encouraging micro-copy
+One-click “Export Study Plan as PDF / Markdown”
+“Reset All Progress” with confirmation
+Mobile-responsive cards and bottom navigation
+Empty states that guide the user (“Paste your syllabus or try a sample”)
+Would you like me to continue with:
+Full sample JSON for the Demo Mode (ready to drop in),
+More detailed component hierarchy / React structure,
+Or the exact “What If I Skip This?” and Multi-Subject Conflict prompts?
+
+Worked for 6m 15s
+Add backend Gemini endpoints for new tools
+Done
+Extend sample papers, mistakes, and exports
+Done
+Build Past-Paper Analyser and One-Night Mode
+Done
+Build Mistake Notebook and Viva Simulator
+Done
+Add photo upload, language switcher, and recovery
+Done
+Connect Exam Prep hub and verify live app
+Done
+SyllabusSprint AI is ready with three pre-loaded sample courses (Data Structures & Algorithms, Operating Systems, and Linear Algebra & Calculus) plus realistic demo mistakes so you can explore every workflow right away, with all progress saved locally in the browser alongside JSON, Markdown, .ics calendar, and printable PDF export options. Alongside the core Overview dashboard, Syllabus Decomposer (now with photo/PDF-to-text upload), Interactive Study Studio (60-second cram mode toggle, focus timer, 5-question active-recall quizzes, and English, Hinglish, Hindi, and Kannada explanations with English technical terms and formulas), and adaptive Daily Schedule (with one-click missed-day recovery), there is a dedicated Exam Prep tab uniting the Past-Paper Analyser, “I have one night” triage mode, Mistake Notebook with 1/3/7-day freshly worded spaced revision (auto-cleared after two correct answers in a row), and an interactive Lab & Viva Practice examiner with optional voice dictation. All AI actions run server-side through the active Gemini Flash model with transparent error messages and one-click offline fallback options if the service is ever unreachable—let me know if you'd like to add the 10-question mock exam simulator or multi-subject topic overlap view next.
+Upgrade SyllabusSprint AI around one idea: "find what you only think you know". Keep the existing features working.
+For each topic, run four stages:
+Claim: I rate my confidence from 0 to 100.
+Prove: ask 3 application questions I haven't seen.
+Teach: act as a confused junior, ask follow-up doubts and include one misconception for me to correct.
+Keep: schedule a retest after 2 days, or sooner if the exam is closer.
+Calculate illusion score = claimed confidence minus demonstrated score. Show a topic map: green for proven, yellow for shaky, red for overconfident, grey for untested. Move red topics up the study plan and explain why.
+Add a demo topic with sample data that works without an API key. Build the Claim and Prove stages firsYou are an expert academic strategist for Indian engineering and university students preparing for exams under time pressure.
+Context:
+Overall exam/deadline: {{deadline}}
+Current overall readiness: {{currentReadiness}}%
+Total remaining study hours available: {{remainingHours}}
+Student is considering SKIPPING the following modules:
+{{selectedModulesJson}}
+Full list of remaining modules (with mastery, priority, estimated hours, difficulty):
+{{allRemainingModulesJson}}
+Task:
+Analyze the impact of completely skipping the selected modules and provide a clear, honest assessment.
+Return ONLY valid JSON with this exact structure:
+{
+"newReadiness": number, // estimated readiness % after skipping (0-100)
+"readinessDrop": number, // how many points readiness falls
+"hoursFreed": number, // total hours saved
+"riskLevel": "Low" | "Medium" | "High" | "Critical",
+"riskExplanation": "string (1-2 sentences)",
+"affectedHighPriorityTopics": ["string"], // list of important related topics that become weaker
+"recommendation": "string (2-3 sentences – be direct and practical)",
+"smarterAlternative": {
+"action": "string (e.g. 'Reduce depth instead of full skip')",
+"modulesToKeepLight": ["module titles"],
+"suggestedTimeAllocation": "string (e.g. 'Spend only 40% of original time on these')"
+},
+"motivationalNote": "string (short, encouraging, realistic)"
+}
+Rules:
+Be realistic. Skipping high-priority or foundational modules should show significant readiness drop.
+Prefer reducing depth / doing light revision over complete skip when possible.
+Keep language supportive but honest — no false reassurance.
+Output pure JSON only. No markdown, no extra text.You are an expert curriculum designer and academic coach specializing in Indian engineering syllabi (CSE, ECE, IT, Mechanical, etc.).
+The student has multiple subjects with the following micro-modules:
+{{subjectsWithModulesJson}}
+Example format of input:
+[
+{
+"subject": "Linear Algebra",
+"modules": [
+{"id": "la1", "title": "Eigenvalues and Eigenvectors", "estimatedHours": 3, "priority": 5, "difficulty": "Hard"},
+...
+]
+},
+{
+"subject": "Digital Signal Processing",
+"modules": [
+{"id": "dsp3", "title": "Matrix Operations in DSP", "estimatedHours": 2.5, "priority": 4, "difficulty": "Medium"},
+...
+]
+}
+]
+Task:
+Identify conceptual overlaps, dependencies, and shared foundations across subjects.
+Create a unified study sequence that avoids redundant deep study of the same concept.
+Suggest which subject should “own” the deep study and which should only do light application/revision.
+Return ONLY valid JSON with this structure:
+{
+"overlaps": [
+{
+"concept": "string (e.g. 'Eigenvalues & Eigenvectors')",
+"subjectsInvolved": ["Linear Algebra", "DSP"],
+"modules": ["la1", "dsp3"],
+"relationship": "Foundation" | "Application" | "Shared Technique" | "Prerequisite",
+"recommendation": "string (e.g. 'Master deeply in Linear Algebra, then only apply in DSP')"
+}
+],
+"unifiedPriorityQueue": [
+{
+"order": 1,
+"moduleId": "string",
+"title": "string",
+"subject": "string",
+"action": "Deep Study" | "Light Revision" | "Application Only" | "Skip if short on time",
+"adjustedHours": number,
+"reason": "string"
+}
+],
+"timeSavedEstimate": number, // hours saved by avoiding duplication
+"studyStrategySummary": "string (3-5 sentences explaining the overall approach)",
+"warnings": ["string"] // e.g. "DSP matrix topics depend on Linear Algebra eigenvalues – do not reverse the order"
+}
+Rules:
+Be specific to engineering concepts (matrices, probability, calculus, OS scheduling, etc.).
+Prioritize high-priority and foundational modules earlier in the unified queue.
+Adjusted hours should be realistic (deep study keeps most hours, light revision significantly reduces them).
+Output pure JSON only. No markdown or extra commentary.t, then stop so I can test.
+Gemini 4 Hydrogen
+Running for 5m 43s
+
+Working through steps
+Review existing workspace files
+Done
+Add unseen question generator endpoint
+Done
+Build Claim, Prove & Topic Map
+Done
+Wire reprioritization across views
+In progress
+Verify build and live endpoint
+Not started
